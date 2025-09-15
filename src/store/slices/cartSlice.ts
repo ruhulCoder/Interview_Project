@@ -1,5 +1,6 @@
+import type { CartState, Product } from '../../interface';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { CartItem, CartState, Product } from '../../interface';
+import { calculateTotal, saveCartToLocalStorage } from '../../utils/utilityFunctions';
 
 const initialState: CartState = {
   items: [],
@@ -8,6 +9,7 @@ const initialState: CartState = {
 };
 
 const savedCart = localStorage.getItem('estetica-cart');
+
 if (savedCart) {
   try {
     const parsedCart = JSON.parse(savedCart);
@@ -16,7 +18,7 @@ if (savedCart) {
   } catch (error) {
     console.error('Error parsing saved cart:', error);
   }
-}
+};
 
 const cartSlice = createSlice({
   name: 'cart',
@@ -34,11 +36,13 @@ const cartSlice = createSlice({
       state.total = calculateTotal(state.items);
       saveCartToLocalStorage(state);
     },
+
     removeFromCart: (state, action: PayloadAction<string>) => {
       state.items = state.items.filter(item => item.product.id !== action.payload);
       state.total = calculateTotal(state.items);
       saveCartToLocalStorage(state);
     },
+
     updateQuantity: (state, action: PayloadAction<{ id: string; quantity: number }>) => {
       const item = state.items.find(item => item.product.id === action.payload.id);
       if (item) {
@@ -50,34 +54,22 @@ const cartSlice = createSlice({
       state.total = calculateTotal(state.items);
       saveCartToLocalStorage(state);
     },
+
     clearCart: (state) => {
       state.items = [];
       state.total = 0;
       saveCartToLocalStorage(state);
     },
+
     toggleCart: (state) => {
       state.isOpen = !state.isOpen;
     },
+
     setCartOpen: (state, action: PayloadAction<boolean>) => {
       state.isOpen = action.payload;
     },
   },
 });
-
-function calculateTotal(items: CartItem[]): number {
-  return items.reduce((total, item) => total + (item.product.price * item.quantity), 0);
-}
-
-function saveCartToLocalStorage(state: CartState) {
-  try {
-    localStorage.setItem('estetica-cart', JSON.stringify({
-      items: state.items,
-      total: state.total,
-    }));
-  } catch (error) {
-    console.error('Error saving cart to localStorage:', error);
-  }
-}
 
 export const {
   addToCart,

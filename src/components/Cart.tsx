@@ -86,11 +86,14 @@ export const Cart = () => {
                       <Text type="secondary" style={{ fontSize: 12 }}>
                         {item.product.category}
                       </Text>
+
                       <br />
+
                       <Space>
                         <Text strong>
                           ₹{item.product.price.toLocaleString()}
                         </Text>
+                        
                         <InputNumber
                           min={1}
                           size="small"

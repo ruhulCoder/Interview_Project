@@ -1,3 +1,14 @@
+export interface Product {
+  id: string;
+  name: string;
+  price: number;
+  image: string;
+  category: string;
+  description?: string;
+}
+
+// =========================== //
+
 export interface AppointmentProduct {
   product: Product;
   quantity: number;
@@ -19,15 +30,6 @@ export interface AppointmentState {
 }
 
 // =========================== //
-
-export interface Product {
-  id: string;
-  name: string;
-  price: number;
-  image: string;
-  category: string;
-  description?: string;
-}
 
 export interface ProductsState {
   products: Product[];

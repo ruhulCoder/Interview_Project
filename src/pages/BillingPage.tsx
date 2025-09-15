@@ -87,11 +87,14 @@ export const BillingPage = () => {
                   />
                 }
               />
+
               <div>
                 <Text strong>
                   ₹{(item.product.price * item.quantity).toLocaleString()}
                 </Text>
+
                 <br />
+
                 <Text type="secondary">
                   ₹{item.product.price} × {item.quantity}
                 </Text>
@@ -108,11 +111,14 @@ export const BillingPage = () => {
               <Text>Subtotal: </Text>
               <Text strong>₹{total.toLocaleString()}</Text>
             </div>
+
             <div>
               <Text>Tax (18% GST): </Text>
               <Text strong>₹{tax.toLocaleString()}</Text>
             </div>
+
             <Divider style={{ margin: "8px 0" }} />
+            
             <div>
               <Text style={{ fontSize: 18 }}>Total: </Text>
               <Text strong style={{ fontSize: "18px", color: "#1890ff" }}>

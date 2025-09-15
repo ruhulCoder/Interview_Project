@@ -61,6 +61,7 @@ export const Products = () => {
           >
             All Categories
           </Tag.CheckableTag>
+          
           {categories.map((category) => (
             <Tag.CheckableTag
               key={category}
