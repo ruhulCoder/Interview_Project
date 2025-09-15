@@ -70,5 +70,5 @@ export default tseslint.config([
 
 For Installation:
 
-npm install
+npm install,
 npm run dev
